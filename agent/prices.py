@@ -13,8 +13,21 @@ import requests
 
 COINGECKO_IDS = {"SOL": "solana", "RAY": "raydium", "JUP": "jupiter-exchange-solana"}
 CG_BASE = "https://api.coingecko.com/api/v3"
+CG_PRO_BASE = "https://pro-api.coingecko.com/api/v3"
 JUP_PRICE = "https://lite-api.jup.ag/price/v3"
 JUP_QUOTE = "https://lite-api.jup.ag/swap/v1/quote"
+
+
+def _cg_get(session, path, params):
+    """CoinGecko GET. Uses the Analyst/Pro key from COINGECKO_API_KEY when
+    set (header x-cg-pro-api-key against the pro base URL); otherwise the
+    keyless public API. The key is read from the environment only — never
+    commit it (see .env.example)."""
+    key = os.environ.get("COINGECKO_API_KEY", "").strip()
+    if key:
+        return session.get(f"{CG_PRO_BASE}{path}", params=params,
+                           headers={"x-cg-pro-api-key": key}, timeout=30)
+    return session.get(f"{CG_BASE}{path}", params=params, timeout=30)
 
 
 def load_fixture(path):
@@ -27,8 +40,8 @@ def load_fixture(path):
 def fetch_coingecko_candles(symbol, days=14, session=None):
     """Hourly candles from CoinGecko market_chart (public API)."""
     s = session or requests
-    r = s.get(f"{CG_BASE}/coins/{COINGECKO_IDS[symbol]}/market_chart",
-              params={"vs_currency": "usd", "days": days}, timeout=30)
+    r = _cg_get(s, f"/coins/{COINGECKO_IDS[symbol]}/market_chart",
+                {"vs_currency": "usd", "days": days})
     r.raise_for_status()
     candles = {}
     for ts, p in r.json()["prices"]:
@@ -44,8 +57,7 @@ def fetch_live_prices(symbols, mints, session=None):
     """Current USD prices: CoinGecko primary, Jupiter onchain cross-check."""
     s = session or requests
     ids = ",".join(COINGECKO_IDS[sym] for sym in symbols)
-    r = s.get(f"{CG_BASE}/simple/price",
-              params={"ids": ids, "vs_currencies": "usd"}, timeout=30)
+    r = _cg_get(s, "/simple/price", {"ids": ids, "vs_currencies": "usd"})
     r.raise_for_status()
     cg = r.json()
     prices = {sym: cg[COINGECKO_IDS[sym]]["usd"] for sym in symbols}

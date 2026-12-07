@@ -51,22 +51,37 @@
    and Ace Data Cloud (needs purchased credits) — only if the main
    track is already running well.
 
-## Secondary target: Long Tail hackathon — AI Agents track (CoinGecko)
+## Primary target now: Long Tail hackathon — AI Agents track (CoinGecko)
+
+Re-verified against the live listing on 2026-12-07. This is the lead
+entry: no capital required, bigger prizes, sooner deadline.
 
 - Listing: https://superteam.fun/earn/listing/long-tail-ai-agents-with-coingecko-data/
-- Deadline: **2026-12-15 23:59 UTC** — much sooner than OOBE
-- Prizes: $3,000 / $2,000 / $1,250 USDC (+ CoinGecko API plans)
-- Requirements: CoinGecko API data must be core (✅ it is our price feed);
-  must use Solana (✅ onchain price cross-check, RPC reads, Jupiter
-  quotes); built during the hackathon window Dec 1–15 (✅ built Dec 7);
-  one project one track; submission needs public GitHub repo + demo
-  video ≤ 3 min + team X handles.
-- Optional boost: claim free CoinGecko Analyst access via their form by
-  **Dec 12, 23:59 UTC** (emailed API key; the public API already works
-  without it at our volume).
+- Deadline: **2026-12-15 23:59 UTC** (06:59 WIB, 16 Dec)
+- Prizes: $3,000 / $2,000 / $1,250 USDC (+ CoinGecko API plans; 4th–5th
+  places win API plans only)
+- Judging: usefulness, CoinGecko data at work, execution (judge can run
+  it from the README), Solana integration, design/demo. Track lens: acts
+  reliably on its own; answers grounded in data.
+- Submission requirements → status:
+  - Public GitHub repo — ⏳ user pushes this local repo
+  - Demo video ≤ 3 min, viewable by link — ✅ `demo.mp4` produced; ⏳ user uploads
+  - README with setup steps + `.env.example` + "How CoinGecko API is
+    used" + "How Solana is used" + 2–4 screenshots — ✅ all present
+  - CoinGecko attribution wherever data is shown — ✅ README + video
+  - Built during Dec 1–15 window — ✅ built Dec 7, 2026
+  - CoinGecko API data core — ✅ price feed + backtest corpus
+  - Solana use — ✅ Jupiter onchain cross-check + quotes, RPC reads
+  - Build-in-public X post tagging @coingecko_api @superteam — ⏳ user posts
+- Optional boost: claim free CoinGecko Analyst access via the listing's
+  access form by **Dec 12, 23:59 UTC** (emailed API key; the public API
+  already works without it at our volume; code reads
+  `COINGECKO_API_KEY` from the environment when set).
+- Ready-to-paste form content and the ordered user steps:
+  `SUBMISSION_TEXT.md`.
 - Double-entry verdict: **feasible with the same build.** Submit Long
-  Tail first (Dec 15), keep running the agent for OOBE XP until Dec 24.
-  No capital required for Long Tail.
+  Tail first (Dec 15); add OOBE only if the $20 agent-wallet funding is
+  decided (see OOBE section above).
 
 ## What is already done
 

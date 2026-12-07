@@ -13,6 +13,18 @@ Earn, and structured to double-enter the CoinGecko **Long Tail** hackathon
 AI Agents track (CoinGecko data is the core feed; Solana onchain data is
 the cross-check).
 
+**Built during the Long Tail hackathon:** this project was built from
+scratch on 7 December 2026, inside the 1–15 December build window. The
+strategy design was ported from the author's own earlier make.fun BTC
+Ledger bot (see Strategy); all code in this repo was written for this
+hackathon.
+
+![Live dry-run](screenshots/1-live-dry-run.png)
+![Backtest scoreboard](screenshots/2-backtest-scoreboard.png)
+![Guardrail vetoes](screenshots/3-guardrail-vetoes.png)
+
+Market data shown in this project is **Data by CoinGecko API**.
+
 **Safety posture:** this repository never holds keys and never sends a
 transaction. It runs in simulation and dry-run modes. Live execution
 happens only inside Steve Capital, under the mandate in
@@ -79,14 +91,48 @@ Language choice: Python (the lab's tested stack; the strategy is
 indicator math and API orchestration, where Python's clarity beats raw
 speed — decisions are hourly, not HFT).
 
+## How CoinGecko API is used
+
+CoinGecko is the agent's core market-data feed — every price the strategy
+sees comes from it:
+
+- `GET /coins/{id}/market_chart` — hourly candles for SOL, RAY and JUP.
+  These drive the EMA regime, entries, sizing and exits, and the recorded
+  14-day window in `data/fixture_candles.json` is the backtest corpus.
+- `GET /simple/price` — live spot prices for the dry-run cycle.
+
+The agent runs keyless on the public API by default. If `COINGECKO_API_KEY`
+is set (see `.env.example`), calls switch to the Pro base URL with the
+`x-cg-pro-api-key` header, e.g. with the Long Tail complimentary Analyst
+access. No key is committed to this repo.
+
+## How Solana is used
+
+- **Onchain price cross-check:** every CoinGecko spot price is checked
+  against Jupiter's onchain price API (`lite-api.jup.ag/price/v3`) by
+  mainnet mint; disagreements are surfaced in the decision log.
+- **Swap quotes:** intended trades are priced with Jupiter's quote API
+  (read-only) and refused when modelled slippage breaks the 100 bps cap.
+- **RPC reads:** mainnet slot (and balances/account info where needed)
+  via Solana JSON-RPC — read-only, no signing.
+- **Live execution path:** through Steve Capital under
+  `steve_mandate.json` (spot swaps on Jupiter/Orca/Raydium within the
+  mandate), deployed and funded by the owner. This repo itself never
+  holds keys and never sends a transaction.
+
 ## Run it
 
 ```bash
-pip install requests pytest   # or use the lab venv
+pip install -r requirements.txt
 python run_demo.py            # deterministic backtest + scoreboard
 python run_live.py            # live dry-run cycle (read-only)
+python demo_guardrails.py     # watch the mandate vetoes fire
 python -m pytest tests/ -q    # 16 tests
 ```
+
+Optional: copy `.env.example` to `.env` and set `COINGECKO_API_KEY`
+(Analyst/Pro) and/or `SOLANA_RPC_URL`. A demo video (`demo.mp4`, 2:46)
+walks through the mandate, the live run, the backtest and the vetoes.
 
 ## Backtest evidence (recorded CoinGecko candles, 2026-11-23 → 2026-12-07)
 
@@ -104,6 +150,25 @@ drawdown — capital preservation is the design goal, and in a rising
 window the same rules pyramid into winners (see the synthetic-uptrend
 test). Two runs over the same candles produce byte-identical logs
 (`test_engine_deterministic_and_trades_on_uptrend`).
+
+## Honest limitations
+
+- **Backtest window is short and one-regime.** 14 days of falling-market
+  candles prove preservation, not profitability. The rising-market claim
+  rests on a synthetic-uptrend unit test, not on recorded bull data.
+- **Fill model is simplified.** Next-open fills with a flat 0.3% fee; real
+  slippage, partial fills and MEV are not modelled. Live quotes are
+  checked against the 100 bps cap, but a quote is not a fill.
+- **Hourly, three assets.** The agent trades SOL/RAY/JUP on hourly closes.
+  It will miss intraday moves by design; it is a capital-preservation
+  agent, not an HFT system.
+- **No live track record yet.** Live execution runs through Steve Capital
+  after owner deployment and funding; until then all results are
+  simulation and dry-run evidence, labelled as such.
+- **Strategy parameters are judgement calls.** EMA 20/56, the 0.8% entry
+  band and the cushion curve were ported from a competition bot and
+  sanity-checked on folds, not exhaustively optimised — deliberately, to
+  avoid overfitting a 14-day window.
 
 ## Deploying on Steve Capital
 
