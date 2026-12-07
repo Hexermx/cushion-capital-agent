@@ -91,7 +91,7 @@ runs as spot swaps on Jupiter/Orca/Raydium under the mandate in
 
 ## Links
 
-- Public GitHub repo: <https://github.com/<user>/cushion-capital-agent>
+- Public GitHub repo: <https://github.com/Hexermx/cushion-capital-agent>
 - Demo video (≤3 min): <YouTube/Loom/X link to demo.mp4>
 - Live demo link: <repo link — agent/bot, no UI>
 - Team / X handles: <@your-x-handle>

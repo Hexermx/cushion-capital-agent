@@ -1,7 +1,7 @@
 # Build-in-public X post (Long Tail) — ready to post
 
 Tag @coingecko_api and @superteam (required by the listing).
-Replace `<REPO LINK>` and `<VIDEO LINK>` before posting. Attach the
+Replace `https://github.com/Hexermx/cushion-capital-agent` and `<VIDEO LINK>` before posting. Attach the
 demo video or screenshot 2 (backtest scoreboard) to the first post.
 
 ---
@@ -26,6 +26,6 @@ with 29.7% drawdown. The agent −1.4% with 5.3% worst drawdown.
 Capital preservation is the product; the README lists the limits
 honestly.
 
-5/ Code + 2:46 demo: <REPO LINK> · <VIDEO LINK>
+5/ Code + 2:46 demo: https://github.com/Hexermx/cushion-capital-agent · <VIDEO LINK>
 Built 7 Dec 2026 for Long Tail with @coingecko_api data on Solana.
 @superteam

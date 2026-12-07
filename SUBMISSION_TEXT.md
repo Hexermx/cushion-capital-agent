@@ -80,7 +80,7 @@ guardrails — deployed and funded by the owner.
 
 ## Links
 
-- Public GitHub repo: <https://github.com/<user>/cushion-capital-agent>
+- Public GitHub repo: <https://github.com/Hexermx/cushion-capital-agent>
 - Demo video (≤3 min): <YouTube/Loom/X link to demo.mp4>
 - Live demo link: <repo link — agent/bot, no UI>
 - Team / X handles: <@your-x-handle>
