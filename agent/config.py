@@ -2,8 +2,8 @@
 
 The mandate is the contract the agent runs under: which assets it may touch,
 how much capital it may deploy, and the risk limits it must never cross. The
-same values are mirrored in steve_mandate.json for deployment on Steve
-Capital, where they map to spending limits, permissions and guardrails.
+same values are mirrored in mandate.json as a machine-readable risk
+policy: spending limits, permissions and guardrails.
 """
 
 from dataclasses import dataclass, field

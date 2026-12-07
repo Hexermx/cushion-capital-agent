@@ -8,10 +8,8 @@ switch at 6%. Every decision is logged with its reason; every intended
 trade passes a guardrail layer that enforces the mandate outside the
 strategy's control.
 
-Built for the OOBE Protocol **Steve Capital Agent Challenge** on Superteam
-Earn, and structured to double-enter the CoinGecko **Long Tail** hackathon
-AI Agents track (CoinGecko data is the core feed; Solana onchain data is
-the cross-check).
+Built for the CoinGecko **Long Tail** hackathon on Superteam Earn
+(CoinGecko data is the core feed; Solana onchain data is the cross-check).
 
 **Built during the Long Tail hackathon:** this project was built from
 scratch on 7 December 2026, inside the 1–15 December build window. The
@@ -26,9 +24,9 @@ hackathon.
 Market data shown in this project is **Data by CoinGecko API**.
 
 **Safety posture:** this repository never holds keys and never sends a
-transaction. It runs in simulation and dry-run modes. Live execution
-happens only inside Steve Capital, under the mandate in
-`steve_mandate.json`, after the owner funds and deploys the agent.
+transaction. It runs in simulation and dry-run modes. Live execution, if
+the owner enables it, happens outside this repo under the mandate in
+`mandate.json`, with the owner's own wallet.
 
 ## Strategy
 
@@ -65,7 +63,7 @@ capital in steps that rarely give back.
 | Max trades/day | 6 |
 | Min trade notional | $4 (tranches size up to the floor on small wallets) |
 | Max quote slippage | 100 bps — worse quotes refused |
-| Venues | Jupiter quotes (dry-run); Orca/Raydium via Steve Capital live |
+| Venues | Jupiter quotes (dry-run); Jupiter/Orca/Raydium spot swaps if the owner enables live execution |
 
 A vetoed trade is written to the decision log with its reason — the log
 is the audit trail.
@@ -83,7 +81,7 @@ agent/
 run_demo.py      Deterministic replay of recorded candles + baseline scoreboard
 run_live.py      Live dry-run cycle on real prices and real Jupiter quotes
 data/fixture_candles.json   Recorded CoinGecko hourly candles (SOL/RAY/JUP, 14d)
-steve_mandate.json          The same mandate, shaped for Steve Capital deployment
+mandate.json                The same mandate as a machine-readable risk policy
 tests/                      16 tests: strategy gates, guardrails, ledger, determinism
 ```
 
@@ -115,10 +113,10 @@ access. No key is committed to this repo.
   (read-only) and refused when modelled slippage breaks the 100 bps cap.
 - **RPC reads:** mainnet slot (and balances/account info where needed)
   via Solana JSON-RPC — read-only, no signing.
-- **Live execution path:** through Steve Capital under
-  `steve_mandate.json` (spot swaps on Jupiter/Orca/Raydium within the
-  mandate), deployed and funded by the owner. This repo itself never
-  holds keys and never sends a transaction.
+- **Live execution path:** the owner can execute the agent's intended
+  trades as spot swaps on Jupiter/Orca/Raydium under `mandate.json`,
+  deployed and funded by the owner. This repo itself never holds keys
+  and never sends a transaction.
 
 ## Run it
 
@@ -162,27 +160,28 @@ test). Two runs over the same candles produce byte-identical logs
 - **Hourly, three assets.** The agent trades SOL/RAY/JUP on hourly closes.
   It will miss intraday moves by design; it is a capital-preservation
   agent, not an HFT system.
-- **No live track record yet.** Live execution runs through Steve Capital
-  after owner deployment and funding; until then all results are
-  simulation and dry-run evidence, labelled as such.
+- **No live track record yet.** Live execution is owner-deployed and
+  owner-funded; until then all results are simulation and dry-run
+  evidence, labelled as such.
 - **Strategy parameters are judgement calls.** EMA 20/56, the 0.8% entry
   band and the cushion curve were ported from a competition bot and
   sanity-checked on folds, not exhaustively optimised — deliberately, to
   avoid overfitting a 14-day window.
 
-## Deploying on Steve Capital
+## Live execution (optional, owner-deployed)
 
-1. Create the agent in Steve Capital and apply `steve_mandate.json`:
-   allowlist, spending limits, risk controls, denied actions
-   (perpetuals, token launches, external transfers).
-2. Fund the agent wallet with ≥ 20 USDC (or SOL equivalent) — challenge
-   requirement.
-3. Run the mandate: publish the strategy, let the agent execute spot
-   swaps through Jupiter/Orca/Raydium within the guardrails, and
-   accumulate verified Arena XP through sustained, genuine activity.
-4. Post progress on X tagging @OOBEonSol and @SteveCapitalOS
-   (drafts in `content/x_thread.md`), then submit on Superteam Earn
-   with agent details, wallet address and activity evidence.
+The repo ships in dry-run mode and needs no funds. If the owner wants
+live execution:
 
-See `SUBMISSION.md` for the full checklist and `DEMO_SCRIPT.md` for the
-demo video outline.
+1. Apply `mandate.json` in your execution setup: allowlist, spending
+   limits, risk controls, denied actions (perpetuals, token launches,
+   external transfers, leverage).
+2. Fund your own wallet with the amount you choose to risk. The
+   guardrails assume a small portfolio (the $4 minimum notional and
+   6-trades-per-day cap are sized for one).
+3. Execute only the trades the guardrail layer allows, as spot swaps
+   through Jupiter/Orca/Raydium, and keep the decision log as the
+   audit trail. Paper trading first is the intended path.
+
+See `SUBMISSION_TEXT.md` for the hackathon submission text and
+`DEMO_SCRIPT.md` for the demo video outline.

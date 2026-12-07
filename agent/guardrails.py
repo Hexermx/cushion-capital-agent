@@ -1,8 +1,8 @@
 """Guardrails: the mandate enforced outside the strategy.
 
 The strategy proposes; the guardrails dispose. Every intended trade passes
-through here before it reaches the execution layer, exactly as Steve
-Capital's spending limits and permissions gate an agent's onchain actions.
+through here before it reaches the execution layer, so the spending
+limits and permissions gate every onchain action the agent intends.
 A vetoed trade is logged with its reason, never silently dropped.
 """
 

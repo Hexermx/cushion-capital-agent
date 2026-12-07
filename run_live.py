@@ -8,8 +8,8 @@ One autonomous cycle against live data:
      (strategy + guardrails + simulated ledger) over them.
   4. For any buy intended at the final step, fetch a real Jupiter swap
      quote (read-only) and log the intended transaction. Nothing is
-     signed or sent; live execution belongs to the user's Steve Capital
-     mandate.
+     signed or sent; live execution stays with the owner, outside this
+     repo.
 
 Usage: python run_live.py
 """
@@ -74,7 +74,7 @@ def main():
         print("\n  No buy intended at the final step; the agent holds USDC under its mandate.")
 
     print("\nDry-run complete. No transaction was signed or sent; "
-          "live execution happens only through the user's Steve Capital mandate.")
+          "live execution stays with the owner.")
 
 
 if __name__ == "__main__":

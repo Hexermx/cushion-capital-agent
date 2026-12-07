@@ -49,8 +49,9 @@ $19.71 with a 5.34% worst drawdown (score $18.66) where equal-weight
 buy-and-hold finished at $17.84 with a 29.72% drawdown (score $12.54).
 16 tests cover the kill switch, allowlist, caps and replay determinism;
 two runs over the same candles produce byte-identical decision logs. The
-repo never holds keys and never sends a transaction — live execution runs
-through Steve Capital under the same mandate, deployed by the owner.
+repo never holds keys and never sends a transaction — live execution, if
+the owner enables it, runs under the same mandate with the owner's own
+wallet.
 
 Built from scratch during the Long Tail hackathon (7 Dec 2026). The
 strategy design was ported from the author's make.fun BTC Ledger bot,
@@ -73,8 +74,8 @@ Every CoinGecko price is cross-checked against Jupiter's onchain price
 API by mainnet mint, and intended trades are priced with Jupiter's quote
 API and refused when modelled slippage breaks the 100 bps cap. Mainnet
 slot and account state are read via Solana JSON-RPC (read-only). Live
-execution runs through Steve Capital under the mandate in
-`steve_mandate.json` — spot swaps on Jupiter/Orca/Raydium within the
+execution, if the owner enables it, runs under the mandate in
+`mandate.json` — spot swaps on Jupiter/Orca/Raydium within the
 guardrails — deployed and funded by the owner.
 
 ## Links
@@ -102,8 +103,7 @@ guardrails — deployed and funded by the owner.
 4. **Upload `demo.mp4`** to YouTube (unlisted is fine if viewable by link),
    Loom, or X. Confirm it plays and is under 3 minutes.
 5. **Post on X** about the build, tagging **@coingecko_api** and
-   **@superteam** (draft material in `content/x_thread.md` — retarget the
-   tags from the OOBE version).
+   **@superteam** (ready-to-post draft in `content/longtail_x_post.md`).
 6. **Submit on the Long Tail AI Agents listing** before
    **15 Dec 2026, 23:59 UTC**: paste the fields above, replace the
    placeholders with your repo URL, video link and X handles.
